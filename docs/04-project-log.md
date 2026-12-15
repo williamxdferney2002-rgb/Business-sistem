@@ -98,6 +98,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - The date of the last good copy is stored in the sheet and the app shows a quiet warning on its home screen if it is older than 48 hours; failures send an email with no customer data.
 - Old copies are removed after 30 days, never the newest one. Two audit rounds; the second fixed two minor edge cases.
 
+### Dec 15 · TASK-040: product edits that don't overwrite a partner's change
+- Saving a product sends only the fields and shades that changed, each with the value shown on screen; if a partner changed the same value meanwhile, the app asks to reopen it and writes nothing. Untouched fields are never overwritten.
+- Creating a product carries a one-time key, so a lost response plus a retry leaves a single product. Everything is written in one batch (sheet calls 12 → 7 when creating, 11 → 6 when editing).
+- The same protection now covers editing a sale: a stale form can no longer overwrite line prices that a partner swapped without changing the total.
+- Two audit rounds; the second made conflict messages readable and limited the duplicate-key lookup to recent audit rows.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
