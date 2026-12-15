@@ -78,6 +78,20 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - **TASK-031:** edit a sale (prices, date, customer) without voiding it, recalculating total, balance and status.
 - **Nov 4 (D47):** no approval per commit; approving the specification is enough.
 
+### Nov 15 – Dec 1 · Product codes, speed and safe saving (part A)
+- **TASK-032:** each product gets a short code (category letter + number) usable when selling from the app or the bot.
+- **TASK-033:** fewer round trips when opening and saving screens.
+- **TASK-034:** sales without payment, payments and voided payments are saved all-or-nothing in a single batch.
+
+### Dec 14 · Whole-system audit by two AIs and four fixes
+- **Joint audit:** Codex and Claude audited the whole system independently; 34 + 21 findings merged into one prioritized list.
+- **TASK-041:** the inventory review screen can now filter (category, size, count state), sort (name, category, price, cost, units) and shows each product's code, category and price. Three audit rounds: the first two rejected real typing bugs (a lost tap, a rewritten decimal).
+- **TASK-038:** applying an inventory review is refused if stock changed meanwhile, and is saved all-or-nothing.
+- **TASK-042:** stricter validation at every entry point (dates, amounts, gifts, unknown or inactive items, formula-looking text).
+- **TASK-035:** purchases, arrivals, assigning, delivering, voiding and stock exits are saved all-or-nothing and safe to retry; independent deep audit reproduced the old failures and confirmed they are gone.
+- **Decision (D49):** Codex executes, a fresh Claude sub-agent audits each round.
+- **Lesson:** a flaky UI test is still a finding: the cause was a 150 ms blur timer, a race in the test, not in the code.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
