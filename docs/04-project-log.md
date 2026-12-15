@@ -92,6 +92,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - **Decision (D49):** Codex executes, a fresh Claude sub-agent audits each round.
 - **Lesson:** a flaky UI test is still a finding: the cause was a 150 ms blur timer, a race in the test, not in the code.
 
+### Dec 15 · TASK-037: verified nightly backup in its own project
+- The nightly copy of the production sheet now runs from a separate script project of the business account, so the app never needs full Drive access.
+- Each copy is checked against the original (tabs and last rows, measured before and after copying) before it counts; a copy that fails the check goes to the trash.
+- The date of the last good copy is stored in the sheet and the app shows a quiet warning on its home screen if it is older than 48 hours; failures send an email with no customer data.
+- Old copies are removed after 30 days, never the newest one. Two audit rounds; the second fixed two minor edge cases.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
