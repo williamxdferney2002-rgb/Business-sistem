@@ -104,6 +104,14 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - The same protection now covers editing a sale: a stale form can no longer overwrite line prices that a partner swapped without changing the total.
 - Two audit rounds; the second made conflict messages readable and limited the duplicate-key lookup to recent audit rows.
 
+### Dec 21 · TASK-039: the bot no longer says "failed" when it may have saved
+- A real alert showed the bot giving up after 30 s while the spreadsheet could still be saving. The wait is now 60 s with no automatic retry.
+- If there is still no answer, the bot says it does not know whether it saved, keeps the buttons, and asks to tap the same button again. Twelve saving buttons were tested at four moments each (in progress, under 2 min, after 2 min, after 15 min): a repeat never duplicates, and it reports "already saved", "already voided" or "check the app" truthfully.
+- Before confirming a sale, the bot warns when an identical sale already exists that day.
+- Slow requests now leave a timing note with no customer data, and error alerts say which kind of action failed.
+- Three audit rounds: the first two caught replies that could be false (a voided record reported as saved, "cancelled" after the operation had gone through, a tracking-number change reported as saved).
+- Lesson: an executor working on another task left its changes in the same folder; the approved work was committed from a separate reconstruction so the two never mixed.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
