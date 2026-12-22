@@ -120,6 +120,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - Three audit rounds. 36 new regression cases in the last one; the auditor removed 22 protections one by one and the tests caught all 22.
 - Lesson: every automated test was green while the panel undercounted physical units, because the tests repeated a wrong formula from the spec. Comparing two screens showing the same data exposed it.
 
+### Dec 22 · TASK-036: "arrived and delivered" in one step
+- Marking an order as arrived now lists the sales waiting for it, all checked. Uncheck the ones not handed over yet, then record the arrival and the deliveries together.
+- It is one all-or-nothing write: 6 simulated spreadsheet calls instead of 18 for two sales. The auditor compared it with recording each step by hand and found the same cells.
+- A delivery cannot be undone, so if someone assigns another item to one of those sales while the list is open, nothing is saved and the app asks to reopen it. The first audit found this case.
+- Lesson: the coding agent cannot open a browser, so its new screen test had a mistake that only appeared when the architect ran it. Timing tests must also run alone.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
