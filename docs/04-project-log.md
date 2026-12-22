@@ -112,6 +112,14 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - Three audit rounds: the first two caught replies that could be false (a voided record reported as saved, "cancelled" after the operation had gone through, a tracking-number change reported as saved).
 - Lesson: an executor working on another task left its changes in the same folder; the approved work was committed from a separate reconstruction so the two never mixed.
 
+### Dec 22 · TASK-043: money and inventory integrity, monthly control panel
+- The same supplier order can no longer be recorded twice, and a payment whose split changed meanwhile asks again before saving. Old forms cannot overwrite a newer price or customer record.
+- The app stopped claiming "not saved" when it cannot know. If something was written and a later step fails, it says "to be verified".
+- New read-only control panel per month: cash movements, inventory, mismatches to review and a simulated profit split. It never moves money.
+- One install guide replaces several partial ones, with a rollback path, separate steps for TEST and live, and human tests.
+- Three audit rounds. 36 new regression cases in the last one; the auditor removed 22 protections one by one and the tests caught all 22.
+- Lesson: every automated test was green while the panel undercounted physical units, because the tests repeated a wrong formula from the spec. Comparing two screens showing the same data exposed it.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
