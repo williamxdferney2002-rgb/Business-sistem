@@ -138,6 +138,14 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - Lesson: an alert that also fires on correct actions teaches people to ignore alerts. Check each one against the normal flow.
 - Lesson: TEST and production share one bot, so testing turns the production bot off. It stayed off overnight while waiting for a manual step. Next time, do not switch it off until the test can start right away.
 
+### Dec 23 · Version 2c-21 goes to production
+- Twelve minor versions were installed together after passing in TEST: all-or-nothing saves, duplicate protection, the monthly control panel and the new bot flow.
+- Before touching anything: a private copy of the spreadsheet, a named version, and the key totals written down. The links stayed the same, so nobody had to change a bookmark.
+- After the install, all 19 sheets were compared row by row with the copy from before: no record changed. The bot and the app report the same totals.
+- Checks in production were read-only. Nobody records test sales there.
+- Two findings. The old nightly backup had been failing on every run, unnoticed. And the control panel still hides the profit split, now because of a cancelled line inside a valid sale.
+- Lesson: a backup that never reports is not a backup. Check that the copy exists, not that the job is scheduled.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
