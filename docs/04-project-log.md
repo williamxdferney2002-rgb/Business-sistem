@@ -158,6 +158,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - The bug was reproduced in the test environment with a temporary row, fixed there, and then released to production. Every other figure on the page stayed the same.
 - Lesson: if the test data does not contain the failing case, a clean screen proves nothing. Reproduce the failure first.
 
+### Dec 23 · TASK-048: the sync tool renews its Google access by itself
+- Sending code to the test environment failed with a 401 error about an hour after each login. The saved login has no expiry date, so the Google library treated an old access token as valid and never renewed it.
+- The tool now ignores the saved access token and always asks for a new one. If that fails, it shows a fixed message that contains no credentials.
+- It was checked with a login that had already expired: the read-only run finished without a new login.
+- Lesson: test a renewal after the old token has expired. Before that, the check proves nothing.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
