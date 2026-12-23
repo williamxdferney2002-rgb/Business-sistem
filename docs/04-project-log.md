@@ -146,6 +146,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - Two findings. The old nightly backup had been failing on every run, unnoticed. And the control panel still hides the profit split, now because of a cancelled line inside a valid sale.
 - Lesson: a backup that never reports is not a backup. Check that the copy exists, not that the job is scheduled.
 
+### Dec 23 · TASK-037: the nightly backup works again
+- The old backup lived inside the app project and had produced nothing since early November. The new one runs in its own project, checks each copy, stores its date and sends an email if it fails.
+- The first copy was compared with the original on all 19 sheets. The only difference was a payment recorded two minutes later.
+- Before the first run, the older copies were moved out of reach: all of them were past the 30-day limit, so the cleanup would have sent every one to the trash.
+- Lesson: before turning on automatic cleanup, look at what it would delete on day one.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
