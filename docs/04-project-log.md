@@ -132,6 +132,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - Ten hands-on checks passed in TEST with made-up data: duplicate orders, double taps, two tabs editing the same record, arrivals with partial delivery, and the monthly control panel.
 - Lesson: a simulator only catches what it imitates. Open the test deployment before publishing.
 
+### Dec 23 · TASK-039 and TASK-046: the bot under a cut connection, and a false alert
+- The Telegram bot passed its hands-on checks in TEST. A repeated sale shows a warning first. With the connection cut on purpose, the bot said it did not know whether the sale was saved and kept its buttons; the same button, once back online, recorded it exactly once.
+- The monthly control panel hid the profit split after a normal cancellation, because it treated every cancelled "ready to deliver" sale as an error. That alert was removed; real inconsistencies still hide the split.
+- Lesson: an alert that also fires on correct actions teaches people to ignore alerts. Check each one against the normal flow.
+- Lesson: TEST and production share one bot, so testing turns the production bot off. It stayed off overnight while waiting for a manual step. Next time, do not switch it off until the test can start right away.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
