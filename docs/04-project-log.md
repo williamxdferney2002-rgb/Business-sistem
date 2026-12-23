@@ -152,6 +152,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - Before the first run, the older copies were moved out of reach: all of them were past the 30-day limit, so the cleanup would have sent every one to the trash.
 - Lesson: before turning on automatic cleanup, look at what it would delete on day one.
 
+### Dec 23 · TASK-047: a cancelled line no longer hides the profit split
+- The monthly control page hides the profit split while any record needs review. One cancelled line, with quantity zero and an old link to a purchase, kept it hidden for the whole month.
+- The page now skips a line only when it is cancelled, has quantity zero and is no longer linked to that sale. Any other mismatch still blocks the split.
+- The bug was reproduced in the test environment with a temporary row, fixed there, and then released to production. Every other figure on the page stayed the same.
+- Lesson: if the test data does not contain the failing case, a clean screen proves nothing. Reproduce the failure first.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
