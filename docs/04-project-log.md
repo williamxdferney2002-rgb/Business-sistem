@@ -126,6 +126,12 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - A delivery cannot be undone, so if someone assigns another item to one of those sales while the list is open, nothing is saved and the app asks to reopen it. The first audit found this case.
 - Lesson: the coding agent cannot open a browser, so its new screen test had a mistake that only appeared when the architect ran it. Timing tests must also run alone.
 
+### Dec 23 · TASK-044 and TASK-045: first install of the new version in TEST
+- The sync tool only accepted one new file per send; it now accepts several and still stops if a file sent earlier disappeared.
+- The app froze on its loading screen in Google although every local test passed. Google parsed a script-only file as HTML and rewrote four plus signs. Files are now inserted raw, and the simulator reproduces that behavior.
+- Ten hands-on checks passed in TEST with made-up data: duplicate orders, double taps, two tabs editing the same record, arrivals with partial delivery, and the monthly control panel.
+- Lesson: a simulator only catches what it imitates. Open the test deployment before publishing.
+
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.
 2. **AI never writes money on its own.** Preview + Confirm button + deterministic calculation. Zero discrepancies from "hallucinations".
