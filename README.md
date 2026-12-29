@@ -8,32 +8,35 @@ Two partners own equal shares in a small resale business in Colombia. They buy p
 
 ## What the system does today
 
-| Component | What it does | Status (Nov 2026) |
+| Component | What it does | Status (Dec 27, 2026) |
 |---|---|---|
-| **Internal app** (Google Apps Script on Google Sheets) | Purchases, live inventory, sales, installments split across sales, collections, inventory write-offs, voids with full history, customer statements and invoices as PDF/image | In production |
+| **Internal app** (Google Apps Script on Google Sheets) | Tracks purchases, inventory, sales and collections. Splits payments across sales, records write-offs and voids, and exports statements and invoices | In production |
+| **Monthly review** in the app | Shows cash movements and inventory. Flags discrepancies for review before showing a simulated profit split. The panel never transfers money | In production |
 | **Telegram bot** (n8n) in the partners' group | Records **Shein orders from a screenshot**, **payments from a receipt photo or a voice note**, **sales and expenses by text or voice**, debt lookups, order tracking and undo. Always with a preview and a **Confirm** button | In production |
+| **Nightly backup** (separate Apps Script project) | Checks each copy, records its date and alerts the owner on failure. The app warns if the last verified copy is over 48 hours old | In production |
 | **Catalog website with live stock** | Show what is available now, new arrivals and "made to order", with a cart that ends in WhatsApp | Planned (Phase 7) · [see design](docs/06-web-and-live-stock.md) |
 | **WhatsApp for customers** | Receive orders and forward them to the group for a partner to confirm | Planned (Phase 8) |
 | **Dashboard** (Looker Studio) | Sales, debtors, profit per partner, unsold stock | Planned (Phase 9) |
 
-## Project figures
+## Project figures through Dec 27, 2026
 
-- **Timeline:** from Oct 4, 2026 (first commit) to Nov 4, 2026 (app and bot fully in production on Nov 2) · 25 working days.
-- **~360 commits** and **31 specified tasks**, each with its specification, implementation report and audit in a single file.
-- **~1,050 automated checks** that run outside Google (business rules, deployment sync tool, UI screens in Chromium at 390 and 1366 px).
+- The first commit was on **Oct 4**. The app and full bot went live on **Nov 2**. The [project log](docs/04-project-log.md) covers the rollout and subsequent changes.
+- The development project has **425 commits** and **49 numbered tasks**. Each task file keeps the specification, implementation notes and audit history together.
+- The Dec 24 test report recorded **1,726 passing checks** in the main suite, **87** in the data integrity suite and **161** in the browser suite. The mobile layout also passed at 360 and 390 px in Chromium.
 - **Infrastructure: $0/month.** Free tiers of Google Cloud, a personal Google account, self-hosted n8n and AI models with free quotas. The only cost is the AI assistant subscriptions used to build it.
 
 ## The core idea in one picture
 
 ```
-                  ┌──────────── the owner (approves specs, installs, tests on the phone)
-                  ▼
-   ARCHITECT (Claude Code) ── spec ──► EXECUTOR (Codex) ── commit + report ──► AUDITOR (NEW conversation)
-          ▲                                                                         │
-          └──────────────────── APPROVED / REJECTED + findings ─────────────────────┘
+   Owner approves the specification
+          │
+          ▼
+   Architect (Claude Code) ──► Executor (Codex) ──► Independent auditor (fresh Claude session)
+          ▲                                                   │
+          └────────────── verdict and findings ───────────────┘
 
-   Shared memory = Markdown files in the repo (plan, decisions, one task = one file).
-   The prompt only points at what to read: PROMPT = INDEX · REPOSITORY = MEMORY.
+   The architect runs browser tests and commits the reviewed changes after approval.
+   The owner authorizes releases and checks the app on a phone.
 ```
 
 ## Documentation

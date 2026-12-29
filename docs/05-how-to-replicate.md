@@ -27,14 +27,16 @@ This guide works for any small business that runs its operation on a spreadsheet
 
 From here on, every request follows the cycle: you ask → the architect specifies → you approve → executor → new auditor → architect → tests on your phone.
 
+The templates assume the executor can commit and the auditor can review that commit. If the executor lacks Git or browser access, use the [December workflow](02-multi-agent-system.md). Assign browser checks to the architect, have the auditor review the local changes against the recorded base, and let the architect commit only the approved files.
+
 ## Step 3 · Database and app (Phases 1–2)
 1. **Data model in a script** that generates the Sheet (tabs and headers), so it can be regenerated and versioned.
 2. Minimum tabs: `products`, `variants`, `purchases`, `sales`, `payments`, `customers`, `partners` (each one's Gmail), `config`, `audit`. Columns are added, never renamed.
-3. Apps Script with the write pattern: Gmail access check → single `LockService` → idempotency key → one row at once → audit → return the view. See [architecture](01-architecture.md).
+3. In Apps Script, check access, take the shared lock, check the retry key and validate the current values. Save related rows and their history in one batch, then return the updated view. See [architecture](01-architecture.md).
 4. Business rules (balances, sharing, FIFO) in a file of **pure functions** tested in Node.
 5. An Apps Script *mock* to run tests outside Google and **count Sheet calls**.
 6. Two Sheets: **TEST** (made-up data) and **REAL**. Demo code only runs if the name contains "TEST".
-7. Nightly backup of the Sheet to a Drive folder with retention.
+7. Schedule nightly copies in a separate script project. Verify each copy, record the last success and alert the owner on failure. Before enabling cleanup, check which copies it would remove. Rehearse restoring a copy in an isolated test environment.
 
 ## Step 4 · Migration (Phase 3)
 1. Extract the spreadsheet to JSON **outside the repo** (it contains real data).

@@ -7,11 +7,11 @@ A single AI assistant that plans, codes and reviews itself tends to agree with i
 
 | Role | Tool | Does | Does not |
 |---|---|---|---|
-| **Architect** | Claude Code | Reads the plan and the code, interviews the owner, writes the specification for each task, triages audit findings, keeps the state and the decision log | Write production code |
-| **Executor** | Codex (Medium level; High only for justified escalations). Fallback: a fresh Claude instance | Implements **only** the current specification, runs the tests, self-audits, makes one commit with code and report | Redesign or change scope: if the spec conflicts with something, it writes `ARCHITECTURE_CONFLICT` |
-| **Auditor** | A **new**, independent conversation (model depends on the audit level) | Reviews the actual commit against the spec, runs the tests, looks for regressions and security issues | Fix code: it sends findings back |
+| **Architect** | Claude Code | Writes the specification, runs browser tests, reviews findings, maintains the decision log and commits approved changes | Write production code |
+| **Executor** | Codex, with a fresh Claude session as fallback | Implements the current specification, runs local tests, checks its work and writes the report | Redesign the task or change scope |
+| **Auditor** | A fresh Claude session for each round | Reviews the actual changes against the specification, checks the evidence and tests for regressions | Modify the code under review |
 
-Above them, **the owner**: approves every specification, decides on conflicts, installs in Google/n8n and runs the human tests on the phone.
+**The owner** approves specifications, resolves conflicts, authorizes releases and runs the acceptance tests on a phone.
 
 **Executor and auditor are never the same conversation** and, preferably, not the same model either. That is the defense against self-approval bias.
 
@@ -60,13 +60,13 @@ HANDOFF
 TASK: TASK-XXX
 STATUS: AWAITING_AUDIT · round 2
 NEXT: AUDITOR (NEW conversation)
-BASE: <base commit> · audit: <executor commit>
+BASE: <base commit> · audit: local changes for this task
 AUDIT_LEVEL: STANDARD
 READ:
 - AGENTS.md · agents/roles/auditor.md
 - tasks/active/TASK-XXX-<slug>.md → CURRENT SPECIFICATION and latest report
 DO: Audit the actual diff against the current specification. Do not implement.
-RETURN: AUDIT_REPORT in the task file + commit. NEXT: CLAUDE.
+RETURN: AUDIT_REPORT in the task file. NEXT: ARCHITECT.
 ```
 
 Effect: each new agent starts by reading 4 files, not the whole repository. Fewer tokens, less confusion.
@@ -75,24 +75,25 @@ Effect: each new agent starts by reading 4 files, not the whole repository. Fewe
 | Level | When | Auditor |
 |---|---|---|
 | `QUICK` | Small, low-risk changes (a label, a format) | Cheaper model |
-| `STANDARD` | The default | Claude or Codex in a new conversation |
+| `STANDARD` | The default | Fresh Claude session |
 | `DEEP` | Money, atomic writes, security, migration | Strong model |
 
 ## Rules that mattered most
 - **No false positives:** never say "works" or "tested" without evidence run in that session (command and `X/Y` result). What could not be run (inside Google, real Telegram) is declared in `NOT_EXECUTED`.
 - **Minimal changes:** only the files the task lists; no "improving" neighboring code.
 - **Do not destroy:** nothing is deleted without written justification; no `git reset --hard` on uncommitted work.
-- **One commit per delivery** with code and report together; the auditor reviews exactly that hash.
-- **Agents do not touch production:** not Google, not the sync tool, not the real Sheet. The owner does that with a step-by-step guide.
+- **Review before commit.** The auditor checks the task's changes against the recorded base. The architect commits the reviewed files and reports together after approval.
+- **Release approval.** The owner controls installations in Google and n8n. Production checks use existing records and never create test transactions.
 - **No push:** the owner decides when to push the branch.
 
-Full text: [templates/RULES.md](../templates/RULES.md) and [templates/roles/](../templates/roles/).
+The [rules](../templates/RULES.md) and [role templates](../templates/roles/) preserve the original workflow for teams where each agent can commit. In that version the executor commits first and the auditor reviews the named commit. The example above shows the December workflow.
 
 ## How coordination evolved
 1. **Manual (Oct 2026).** The owner copied each handoff from one tool to another: Claude → Codex → new Codex → Claude. It worked, but each task meant 4–8 copy-pastes.
 2. **Automatic orchestrator (attempted and postponed).** A Node script was built to launch short-lived Codex processes with read-only permissions and no network. The first test showed that the native Windows sandbox of that version could not guarantee the required read boundary. Decision: **do not use it** until the tool can guarantee it. Lesson: if a security boundary cannot be demonstrated, it does not exist.
 3. **Claude as the bridge (Oct 27, 2026).** Claude launches the executor with `codex exec` and, for each audit, a new Codex conversation. After a `REJECTED` it relaunches the fix without waiting for the owner, unless the scope changes. At most 3 rounds per task. The owner only approves specs, installs and tests.
 4. **No approval per commit (Nov 4, 2026).** Approving the specification covers every commit of the task. A COMMIT block is shown as a record (files, tests, message) and the commit is made.
+5. **Review before commit (Dec 2026).** The executor's local environment could run the logic tests but could neither launch Chromium nor commit. The architect took over the browser checks and the final commit. A new Claude session reviews the changes each round. For whole-system reviews, Codex and Claude inspect the project independently and the architect combines their findings.
 
 ## What the owner gained
 - Reviewing **specifications** in plain language, not diffs.

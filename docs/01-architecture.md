@@ -35,7 +35,7 @@ Free AI: Gemini (screenshots and text) · Groq Whisper (voice) · Gemma (fallbac
 2. **Idempotency.** Every operation carries a unique key (Telegram message id + execution number, or a form id). A double tap or a network retry produces **exactly one record**.
 3. **AI proposes, a human confirms, code calculates.** The model reads the screenshot or voice note and proposes; the bot shows a preview with a **Confirm** button. Sums, balances, FIFO inventory costing and profit sharing are done by deterministic, tested code, never by the model.
 4. **Void, never delete.** Sales, purchases, payments and write-offs are voided with a reason; every change lands in an audit tab (history). Production corrections are new rows, never edits to calculated rows.
-5. **Separate test copy.** A "TEST" Sheet with made-up data is where every version is installed and tested before going to the real one. Demo code and migration rehearsals only run if the Sheet name contains "TEST".
+5. **Separate test copy.** The usual release path starts on a TEST Sheet with made-up data. The [project log](04-project-log.md) records the owner's one-time exception for the mobile layout. Demo code and migration rehearsals only run if the Sheet name contains "TEST".
 
 ## Pattern of every write function
 
@@ -44,8 +44,8 @@ api_registerPayment(data)
   → requireAccess_()      is the email in the partners tab?
   → withLock_(...)        a single LockService for the whole app and the bot
   → idempotency key       already recorded? → return the same result
-  → append_/update_       one row at once
-  → audit_                written to the history
+  → validate              recheck the current values against the preview
+  → batch write           save related changes and their history together
   → returns the updated view (the page does not ask for it again)
 ```
 
@@ -55,7 +55,12 @@ api_registerPayment(data)
 - **Signed webhooks:** Telegram with `secret_token`; n8n calls to Apps Script carry a shared secret.
 - **Everything that comes from customers, screenshots or receipts is data, not instructions** (defense against prompt injection in images).
 - The future website will only see a public tab (name, list price, colors, status, photo). Never costs, margins or customers.
-- A global error workflow that alerts on Telegram, and a nightly Sheet backup with 30-day retention.
+- A global error workflow sends alerts to Telegram.
+
+## Backup and recovery
+A separate Apps Script project copies the spreadsheet each night. This keeps full Drive access out of the app. The backup job checks the tabs and last rows against the source before recording a successful copy. It emails the owner on failure. The app warns when the latest verified copy is more than 48 hours old.
+
+The job removes copies older than 30 days and always keeps the newest one. The [Dec 27 check](04-project-log.md) confirmed four consecutive scheduled copies. A restore rehearsal is still pending.
 
 ## Speed
 Apps Script is slow to start (10–20 s for the first save) and every `google.script.run` round trip costs 1–3 s. So:

@@ -3,15 +3,15 @@
 Progress log, with no business data. An entry is added when each task or phase is closed (format at the end).
 
 ## Plan phases
-| # | Phase | Status (Nov 14, 2026) |
+| # | Phase | Status (Dec 27, 2026) |
 |---|---|---|
 | 0 | Design closure | Done |
 | 1 | Foundation and security | Done |
 | 2 | Internal app (complete manual recording) | In production |
-| 3 | History migration and leaving Excel | Done; inventory review in progress |
+| 3 | History migration and leaving Excel | Migration complete. The app supports inventory counts and reconciliation |
 | 4 | Telegram bot: sales, payments, lookups | In production |
 | 5 | Shein screenshots and order tracking | In production |
-| 6 | Money, profit sharing and statements | Partial (expenses and statements done; profit sharing pending) |
+| 6 | Money, profit sharing and statements | Partial. Expenses, statements and a monthly review are live. The profit split is a simulation |
 | 7 | Website with live stock and photos | Not started · [design](06-web-and-live-stock.md) |
 | 8 | WhatsApp with customers | Not started |
 | 9 | Looker Studio and reports | Not started |
@@ -163,6 +163,16 @@ Initial estimate: 36–53 sessions of 2–4 hours. To leave Excel (Phases 1–3)
 - The tool now ignores the saved access token and always asks for a new one. If that fails, it shows a fixed message that contains no credentials.
 - It was checked with a login that had already expired: the read-only run finished without a new login.
 - Lesson: test a renewal after the old token has expired. Before that, the check proves nothing.
+
+### Dec 24–27 · TASK-049 · Even spacing between mobile tabs
+- The Inventory tab took all the space left over after the other four labels fit. The five tabs now share that space evenly. The More menu and desktop layout stayed the same.
+- A new test subtracts the text width from each button's width. It caught the old layout at 360 px and passed with the fix at 360 and 390 px. An independent reviewer checked five phone widths from 320 to 759 px and found no horizontal scrolling.
+- The change passed its first audit. On Dec 27 the owner authorized a one-time release directly to production. The app kept its existing link and permissions. The final check on a physical phone is still pending.
+- **Lesson.** Labels have different lengths. Measuring the space around the text catches a problem that checking for overflow alone misses.
+
+### Dec 27 · TASK-037 · Four scheduled backups confirmed
+- A read-only check found a new copy for each night from Dec 24 through Dec 27. The date shown in the app matched the newest copy.
+- This check verified the schedule and the date display. The contents of those four copies were not compared with the original, and a restore rehearsal is still pending.
 
 ## Lessons
 1. **Replace first, automate later.** A manual app that retires the Excel is worth more than a brilliant bot on top of an old spreadsheet.

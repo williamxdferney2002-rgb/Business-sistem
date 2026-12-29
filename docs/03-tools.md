@@ -4,9 +4,9 @@
 | Tool | Use in the project |
 |---|---|
 | **Claude Code** (desktop app and terminal) | Architect: master plan, specifications, audit review, installation guides. Reads `CLAUDE.md`, which imports `AGENTS.md` and sets its role. Uses *skills*, *hooks* (installs test dependencies at session start) and persistent memory of the owner's preferences |
-| **Codex CLI** (OpenAI) | Executor and auditor. Reads `AGENTS.md` on its own. Claude launches it with `codex exec` in separate conversations |
+| **Codex CLI** (OpenAI) | Implements the approved specification and runs local tests. The architect starts a separate Claude session for each audit |
 | **Skills** (`.claude/skills/<name>/SKILL.md`) | Packaged instructions any model can read by path. 32 installed on day 1, pinned by version in a `skills-lock.json` |
-| **Git** | Every stage of every task is a commit (`TASK-XXX: spec | delivery | audit N | close`). It is the evidence of what each auditor reviewed |
+| **Git** | Records the starting point for each task. The architect commits the reviewed changes and reports after approval |
 
 ### Skills used
 | Skill | Source | What for |
@@ -39,11 +39,11 @@
 | Tool | Use |
 |---|---|
 | **Node.js** + an Apps Script *mock* | Runs the server functions locally; counts Sheet calls as a speed metric |
-| **Playwright + Chromium** | Opens the app at 390 px (phone) and 1366 px, tests double tap and font loading |
+| **Playwright + Chromium** | Exercises the app at 390 and 1366 px, including double taps and font loading. A separate mobile check measures the spacing around tab labels at 360 and 390 px |
 | **Python** | Static review of n8n workflows (time zone, `parse_mode`, node versions, a single Sheet read) |
 | Code node simulator | Runs a node's JavaScript with valid, invalid and duplicate cases without opening n8n |
 
 ## For planning and documentation
 - **Master plan** in Markdown with numbered requirements (R01–R62) tagged by origin: stated by the owner, taken from the Excel, or proposed by the AI (needs approval).
 - **Excalidraw** for the system diagram (done / in testing / missing).
-- **Decision log** (D1…D47) with date, reason, alternatives and who approved it.
+- **Decision log** (D1–D50) with dates, rationale and approvals.
